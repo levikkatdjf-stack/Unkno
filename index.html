@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aryan Surprise 🎂</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle, #1a1a1a, #000);
+      color: white;
+      margin-top: 50px;
+      overflow: hidden;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 700;
+      text-shadow: 0 0 10px #ff4d6d;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 17px;
+      margin: 10px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4d6d, #ff758c);
+      color: white;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #teddy {
+      margin-top: 20px;
+      animation: float 2.5s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-10px); }
+      100% { transform: translateX(0); }
+    }
+
+    #msg {
+      font-weight: bold;
+      color: #ff4d6d;
+      margin-top: 10px;
+    }
+
+    .final {
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ff4d6d; }
+    }
+
+  </style>
+</head>
+<body>
+
+<h2 id="text">Aryan 😏 ek chhota sa test karega?</h2>
+
+<!-- 🧸 INLINE TEDDY (NO IMAGE ERROR EVER) -->
+<div id="teddy">
+<svg width="140" height="140" viewBox="0 0 128 128">
+  <circle cx="64" cy="70" r="40" fill="#c48a3a"/>
+  <circle cx="35" cy="35" r="18" fill="#c48a3a"/>
+  <circle cx="93" cy="35" r="18" fill="#c48a3a"/>
+
+  <circle cx="50" cy="75" r="5" fill="#000"/>
+  <circle cx="78" cy="75" r="5" fill="#000"/>
+
+  <ellipse cx="64" cy="90" rx="12" ry="8" fill="#000"/>
+
+  <circle cx="64" cy="95" r="20" fill="none" stroke="#ff4d6d" stroke-width="3"/>
+</svg>
+</div>
+
+<div id="msg"></div>
+
+<div id="buttons">
+  <button onclick="q1('yes')">Haan</button>
+  <button onclick="q1('no')">Nahi</button>
+</div>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgmusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/16/audio_6f7b7c4d9a.mp3?filename=soft-piano-ambient-121931.mp3">
+</audio>
+
+<script>
+
+let music = document.getElementById("bgmusic");
+
+// autoplay fix
+window.addEventListener("load", () => {
+  music.play().catch(()=>{});
+});
+
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+function wrong() {
+  let teddy = document.getElementById("teddy");
+  teddy.classList.add("shake");
+
+  document.getElementById("msg").innerHTML =
+    "❌ Wrong Answer! Teddy sad ho gaya 😢";
+
+  setTimeout(() => teddy.classList.remove("shake"), 400);
+}
+
+function clearMsg() {
+  document.getElementById("msg").innerHTML = "";
+}
+
+function q1(ans) {
+  if(ans === 'yes') {
+    clearMsg();
+    document.getElementById("text").innerHTML = "Aryan ka birthday kab hai?";
+    document.getElementById("buttons").innerHTML =
+      "<button onclick=\"q2('24')\">24 April</button>" +
+      "<button onclick=\"q2('25')\">25 April</button>";
+  } else wrong();
+}
+
+function q2(ans) {
+  if(ans === '25') {
+    clearMsg();
+    document.getElementById("text").innerHTML = "Aryan kitne saal ka ho raha hai?";
+    document.getElementById("buttons").innerHTML =
+      "<button onclick=\"q3('16')\">16</button>" +
+      "<button onclick=\"q3('17')\">17</button>";
+  } else wrong();
+}
+
+function q3(ans) {
+  if(ans === '17') {
+    document.body.innerHTML =
+      "<h1 class='final'>🎉 Happy Birthday Aryan! 🎂</h1>" +
+      "<h2 class='final'>25 April | Welcome to 17 😎🔥</h2>" +
+      "<p class='final'>Ab party confirm 😏🍕</p>";
+  } else wrong();
+}
+
+</script>
+
+</body>
+</html>
